@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-28",
+  "database": "backend/db/library.db",
+  "total_books": 277,
+  "total_missing_isbn": 0,
+  "nonexception_missing_isbn": 0,
+  "explicit_exceptions": [],
+  "total_missing_cover": 0,
+  "missing_cover_with_isbn": 0,
+  "missing_cover_without_isbn": 0,
+  "remaining_records_without_isbn": [],
+  "remaining_records_without_cover": [],
+  "cleanup_action": {
+    "books_removed_without_cover": 88,
+    "reviews_removed_for_removed_books": 1,
+    "reading_list_entries_removed": 0
+  }
+}
