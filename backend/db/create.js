@@ -41,10 +41,20 @@ db.exec(`
 
         PRIMARY KEY (user_id, book_id),
         FOREIGN KEY (user_id)
-            REFERENCES users(id)
+            REFERENCES users(id),
         FOREIGN KEY (book_id)
             REFERENCES books(id)
     );
+
+    CREATE TABLE IF NOT EXISTS sessions (
+        token_hash TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        csrf_token TEXT NOT NULL,
+        expires_at INTEGER NOT NULL,
+        created_at INTEGER NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS sessions_expires_at_idx ON sessions(expires_at);
 `);
 
 console.log('Database tables created.');

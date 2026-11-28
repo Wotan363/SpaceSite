@@ -12,7 +12,13 @@ function getAllBooks(db, filters = {}) {
 }
 
 function getAllGenres(db) {
-    return db.prepare('SELECT genre FROM books GROUP BY genre').all();
+    return db.prepare(`
+        SELECT DISTINCT genre
+        FROM books
+        WHERE genre IS NOT NULL
+          AND TRIM(genre) != ''
+        ORDER BY genre
+    `).all();
 }
 function getBook(db, id) {
     return db.prepare('SELECT * FROM books WHERE id = ?').get(id);
@@ -31,8 +37,15 @@ function searchBooks(db, query) {
            OR author LIKE ? ESCAPE '\\'
            OR series LIKE ? ESCAPE '\\'
            OR isbn LIKE ? ESCAPE '\\'
+           OR genre LIKE ? ESCAPE '\\'
         ORDER BY id
-    `).all(pattern, pattern, pattern, pattern);
+    `).all(pattern, pattern, pattern, pattern, pattern);
 }
 
-module.exports = { getAllBooks, getAllGenres, getBook, getAllSeries, searchBooks };
+function countBooks(db) {
+    return db.prepare(
+        'SELECT COUNT(*) AS total FROM books'
+    ).get().total;
+}
+
+module.exports = { getAllBooks, getAllGenres, getBook, getAllSeries, searchBooks, countBooks };

@@ -5,11 +5,15 @@ node_modules/
 *.log
 
 # Generated SQLite databases and sidecar files
+*.db
 *.db-journal
 *.db-wal
 *.db-shm
 *.sqlite
 *.sqlite3
+
+# Local database snapshots and enrichment backups
+library-before-*.db
 
 # Local backups and operating-system files
 *.bak

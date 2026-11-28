@@ -1,0 +1,243 @@
+{
+  "generated_at": "2026-11-28",
+  "database": "SpaceSite/backend/db/library.db",
+  "verified_image_policy": "A downloaded image was linked only if it was an actual image and did not match the repeated generic Google Books placeholder. Open Library result matched the exact ISBN.",
+  "rejected_generic_google_placeholder_files": 48,
+  "new_openlibrary_link": {
+    "id": 178,
+    "title": "Fractal Noise: Mission ins Ungewisse",
+    "isbn": "9783426228166",
+    "status": "linked",
+    "source": "Open Library exact ISBN record",
+    "cover_path": "/covers/isbn/book-178-9783426228166-openlibrary.jpg"
+  },
+  "previous_google_fallback_results_audited": [
+    {
+      "id": 157,
+      "title": "Opus Das verbotene Buch",
+      "isbn": "9783838766300",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 158,
+      "title": "Opus Die Bücherjäger",
+      "isbn": "9783838766942",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 162,
+      "title": "Draconis Memoria 1: Das Erwachen des Feuers",
+      "isbn": "9783608108972",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-162-9783608108972-google.jpg"
+    },
+    {
+      "id": 164,
+      "title": "Der Koran",
+      "isbn": "9783150042076",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 168,
+      "title": "Fallen, Rätsel und Dungeons",
+      "isbn": "9783742325082",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 178,
+      "title": "Fractal Noise:  Mission ins Ungewisse",
+      "isbn": "9783426228166",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-178-9783426228166-openlibrary.jpg"
+    },
+    {
+      "id": 182,
+      "title": "Collector Saga",
+      "isbn": "9783453321526",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 184,
+      "title": "Best of Cocktails",
+      "isbn": "9783517088020",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-184-9783517088020-google.jpg"
+    },
+    {
+      "id": 186,
+      "title": "Der Weg des Samurai",
+      "isbn": "9783936018271",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-186-9783936018271-google.jpg"
+    },
+    {
+      "id": 189,
+      "title": "Der Weg der leeren Hand Zen in der Kunst des Kampfes",
+      "isbn": "9783776016191",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 190,
+      "title": "Schwertkampf: Der Kampf mit dem langen Schwert nach Deutschen Schulen",
+      "isbn": "9783938711194",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 193,
+      "title": "Be Water my Friend Die Lehren des Bruce Lee",
+      "isbn": "9783492063524",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 197,
+      "title": "Nordische Mythologie",
+      "isbn": "9798796907801",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 199,
+      "title": "Kendo Lehrbuch des japanischen Schwertkampfes",
+      "isbn": "9783878920373",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-199-9783878920373-google.jpg"
+    },
+    {
+      "id": 201,
+      "title": "Zen-Schwertkunst",
+      "isbn": "9783921508961",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-201-9783921508961-google.jpg"
+    },
+    {
+      "id": 211,
+      "title": "Die Götterkriege Die Komplette Saga 3",
+      "isbn": "9783054700546",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 213,
+      "title": "Die Wächter 6: Die letzten Wächter",
+      "isbn": "9783453314979",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-213-9783453314979-google.jpg"
+    },
+    {
+      "id": 214,
+      "title": "Die Wächter 5: Die Wächter des Morgen",
+      "isbn": "9783453314115",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-214-9783453314115-google.jpg"
+    },
+    {
+      "id": 220,
+      "title": "A Tale of Levanthria: A Frost of Fear and Fortitude",
+      "isbn": "9781739821852",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 240,
+      "title": "Dreamwalker Der Zauberer des Drachenvolkes",
+      "isbn": "9783570403068",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 274,
+      "title": "Shadow Knights 1: Tenebris",
+      "isbn": "9783733601546",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-274-9783733601546-google.jpg"
+    },
+    {
+      "id": 279,
+      "title": "Stadt der Dämonen",
+      "isbn": "9783961546893",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 286,
+      "title": "Der Drachenflüsterer 4: Die Feuer von Arknon",
+      "isbn": "9783453271043",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-286-9783453271043-google.jpg"
+    },
+    {
+      "id": 298,
+      "title": "Fairy Tail 100 Year Quest 2",
+      "isbn": "9781632368935",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-298-9781632368935-google.jpg"
+    },
+    {
+      "id": 310,
+      "title": "Der Schatz im Silbersee",
+      "isbn": "9783742429575",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 325,
+      "title": "Die Schatzinsel",
+      "isbn": "9798408117406",
+      "status": "not_found",
+      "cover_path": null
+    },
+    {
+      "id": 331,
+      "title": "Gotteslob",
+      "isbn": "9783796616105",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-331-9783796616105-google.jpg"
+    },
+    {
+      "id": 343,
+      "title": "Licence to cook",
+      "isbn": "9783789185595",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-343-9783789185595-google.jpg"
+    },
+    {
+      "id": 348,
+      "title": "Trainingslehre",
+      "isbn": "9783885020349",
+      "status": "linked",
+      "cover_path": "/covers/isbn/book-348-9783885020349-google.jpg"
+    },
+    {
+      "id": 349,
+      "title": "2022 Vorbereitung Abitur Physik",
+      "isbn": "9783849051280",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 351,
+      "title": "Lernvokabular zu Ciceros Reden",
+      "isbn": "9783126297240",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    },
+    {
+      "id": 364,
+      "title": "Ju-Jutsu 1x1 (2024)",
+      "isbn": "9783982130354",
+      "status": "placeholder_rejected",
+      "cover_path": null
+    }
+  ],
+  "current_total_cover_paths": 277,
+  "current_missing_covers": 88,
+  "current_missing_covers_with_isbn": 58
+}
