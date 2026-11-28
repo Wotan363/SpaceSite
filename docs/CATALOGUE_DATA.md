@@ -19,7 +19,7 @@ Snapshot date: 2026-11-28. These counts describe `backend/db/library.db` at the 
 | Records without cover image | 88 |
 | Records with ISBN but without cover image | 58 |
 
-The ISBN for *Lederstrumpf* and *Das Dschungelbuch* was intentionally left empty at the user's request because those works predate ISBNs. The remaining blank ISBNs include private, local, school, periodical, course, and other nonstandard publications, as well as unresolved book records. A publication may have an ISSN, product number, or no standard identifier instead of an ISBN.
+The ISBN for *Lederstrumpf* and *Das Dschungelbuch* was intentionally left empty because those works predate ISBNs. The remaining blank ISBNs include private, local, school, periodical, course, and other nonstandard publications, as well as unresolved book records. A publication may have an ISSN, product number, or no standard identifier instead of an ISBN.
 
 ## Review files
 
