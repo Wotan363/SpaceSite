@@ -238,6 +238,10 @@
     }
   ],
   "current_total_cover_paths": 277,
-  "current_missing_covers": 88,
-  "current_missing_covers_with_isbn": 58
+  "current_missing_covers": 0,
+  "current_missing_covers_with_isbn": 0,
+  "current_total_books": 277,
+  "books_removed_without_cover": 88,
+  "reviews_removed_for_removed_books": 1,
+  "reading_list_entries_removed": 0
 }

@@ -10,16 +10,15 @@ Generic placeholder images returned by an ISBN image endpoint were rejected and 
 
 ## Current completeness snapshot
 
-Snapshot date: 2026-11-28. These counts describe `backend/db/library.db` at the time of the last data review and can become outdated as the catalogue changes.
+Snapshot date: 2026-11-28. These counts describe `backend/db/library.db` at the time of the last cleanup and can become outdated as the catalogue changes.
 
 | Measure | Count |
 | --- | ---: |
-| Catalogue records | 365 |
-| Records without ISBN | 30 |
-| Records without cover image | 88 |
-| Records with ISBN but without cover image | 58 |
+| Catalogue records | 277 |
+| Records without ISBN | 0 |
+| Records without cover image | 0 |
 
-The ISBN for *Lederstrumpf* and *Das Dschungelbuch* was intentionally left empty at the user's request because those works predate ISBNs. The remaining blank ISBNs include private, local, school, periodical, course, and other nonstandard publications, as well as unresolved book records. A publication may have an ISSN, product number, or no standard identifier instead of an ISBN.
+At the user's request, all 88 records without cover images were removed. One review associated with a removed book was also deleted; no reading-list entries were affected. The pre-cleanup database snapshot is stored outside the repository in the local archive.
 
 ## Review files
 
