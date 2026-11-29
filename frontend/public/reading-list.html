@@ -30,31 +30,8 @@
           </div>
         </div>
 
-        <!-- Angemeldeter Benutzer und Leseliste -->
-        <div class="col-auto d-flex align-items-center">
-          <!-- Benutzermenü, klappt per Bootstrap auf -->
-          <div class="dropdown mr-3">
-            <button class="btn btn-link dropdown-toggle user-menu-btn d-flex align-items-center p-0 text-decoration-none" type="button" data-toggle="dropdown">
-              <span class="user-avatar mr-2">L</span>
-              <span>leseratte42</span>
-            </button>
-            <div class="dropdown-menu dropdown-menu-right">
-              <h6 class="dropdown-header">Angemeldet als leseratte42</h6>
-              <a class="dropdown-item" href="reading-list.html">Leseliste</a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item text-danger" href="index.html">Abmelden</a>
-            </div>
-          </div>
-
-          <!-- Button zur Leseliste, hier blau weil wir schon drauf sind -->
-          <a href="reading-list.html" class="btn btn-brand-primary d-inline-flex align-items-center">
-            <!-- Lesezeichen-Symbol -->
-            <svg class="mr-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-            Leseliste
-          </a>
-        </div>
+        <!-- User profile and reading list -->
+        <div class="col-auto d-flex align-items-center" id="header-auth-area"></div>
       </div>
     </div>
 
@@ -243,5 +220,6 @@
 
   <script src="vendor/js/jquery.min.js"></script>
   <script src="vendor/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>

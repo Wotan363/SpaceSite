@@ -29,30 +29,7 @@
         </div>
 
         <!-- User profile and reading list -->
-        <div class="col-auto d-flex align-items-center">
-          <!-- User dropdown menu -->
-          <div class="dropdown mr-3">
-            <button class="btn btn-link dropdown-toggle user-menu-btn d-flex align-items-center p-0 text-decoration-none" type="button" id="userMenuDropdown" data-toggle="dropdown">
-              <span class="user-avatar mr-2">L</span>
-              <span>leseratte42</span>
-            </button>
-            <div class="dropdown-menu dropdown-menu-right">
-              <h6 class="dropdown-header">Angemeldet als leseratte42</h6>
-              <a class="dropdown-item" href="reading-list.html">Leseliste</a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item text-danger" href="book-detail-guest.html">Abmelden</a>
-            </div>
-          </div>
-
-          <!-- Reading list button -->
-          <a href="reading-list.html" class="btn btn-brand-dark d-inline-flex align-items-center">
-            <!-- Bookmark icon -->
-            <svg class="mr-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-            Leseliste
-          </a>
-        </div>
+        <div class="col-auto d-flex align-items-center" id="header-auth-area"></div>
       </div>
     </div>
 
@@ -154,7 +131,7 @@
 
       <!-- Add to reading list CTA banner -->
       <section class="card border-0 shadow-sm p-3 mb-5">
-        <a href="book-detail-added.html" id="btn-add-reading-list" class="btn btn-add-reading-list btn-block d-flex align-items-center justify-content-center">
+        <a href="#" id="btn-add-reading-list" class="btn btn-add-reading-list btn-block d-flex align-items-center justify-content-center">
           <svg class="mr-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
           </svg>
@@ -295,5 +272,6 @@
 
   <script src="vendor/js/jquery.min.js"></script>
   <script src="vendor/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>

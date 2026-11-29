@@ -100,16 +100,24 @@ function loadSession() {
     .fail(handleSessionError);
 }
 
+// Clear local session state and leave reading-list.html after logout
+function finishLogout() {
+  setAuthState(null, null);
+  if (window.location.pathname.endsWith('reading-list.html')) {
+    window.location.href = 'index.html';
+  }
+}
+
 // Clear local session state after backend logout succeeds
 function handleLogoutSuccess() {
-  setAuthState(null, null);
+  finishLogout();
 }
 
 // Handle failed logout response
 function handleLogoutError(response) {
   // Status 401 means the session was already gone on the server, so treat as logged out
   if (response && response.status === 401) {
-    setAuthState(null, null);
+    finishLogout();
     return;
   }
   if (typeof logoutErrorCallback === 'function') {
