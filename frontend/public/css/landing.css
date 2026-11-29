@@ -1,22 +1,5 @@
 /* Styles nur für die Startseite. Basis-Styles stehen in main.css */
 
-/* Anmelden-Button: weiß mit dunklem Rand */
-.btn-brand-outline {
-  background-color: #ffffff;
-  border: 1px solid var(--dark-btn-color);
-  color: var(--dark-btn-color);
-  border-radius: 8px;
-  font-weight: 500;
-}
-
-.btn-brand-outline:hover,
-.btn-brand-outline:focus {
-  background-color: var(--dark-btn-color);
-  border-color: var(--dark-btn-color);
-  color: #ffffff;
-  text-decoration: none;
-}
-
 /* Dunkler Balken unter dem Header */
 .info-bar {
   background-color: var(--dark-btn-color);
