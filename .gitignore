@@ -4,18 +4,25 @@ node_modules/
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Logs
 *.log
 npm-debug.log*
 
-# SQLite Databases & sidecars (from backend)
+# SQLite Databases & sidecars
 *.db
 *.db-journal
 *.db-wal
 *.db-shm
 *.sqlite
 *.sqlite3
+
+# Local database snapshots and enrichment backups
+library-before-*.db
+
+# Test output
+coverage/
 
 # OS / Editor files
 .DS_Store
