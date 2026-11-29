@@ -1,10 +1,16 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
-*.log
 
-# Generated SQLite databases and sidecar files
+# Logs
+*.log
+npm-debug.log*
+
+# SQLite Databases & sidecars
 *.db
 *.db-journal
 *.db-wal
@@ -15,11 +21,13 @@ node_modules/
 # Local database snapshots and enrichment backups
 library-before-*.db
 
-# Local backups and operating-system files
-*.bak
-*~
-.DS_Store
-Thumbs.db
-
 # Test output
 coverage/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*~
+*.bak
+.vscode/
+.idea/
