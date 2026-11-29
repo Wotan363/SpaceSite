@@ -126,6 +126,22 @@ main {
   color: #ffffff;
 }
 
+.btn-brand-outline {
+  background-color: #ffffff;
+  border: 1px solid var(--dark-btn-color);
+  color: var(--dark-btn-color);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-brand-outline:hover,
+.btn-brand-outline:focus {
+  background-color: var(--dark-btn-color);
+  border-color: var(--dark-btn-color);
+  color: #ffffff;
+  text-decoration: none;
+}
+
 /* Auth Form Cards */
 .auth-card {
   background-color: #ffffff;

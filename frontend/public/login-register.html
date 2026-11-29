@@ -29,8 +29,8 @@
         </div>
 
         <!-- Reading list button -->
-        <div class="col-auto">
-          <a href="#" class="btn btn-brand-dark d-inline-flex align-items-center">
+        <div class="col-auto d-flex align-items-center" id="header-auth-area">
+          <a href="login-register.html" class="btn btn-brand-dark d-inline-flex align-items-center">
             <!-- Bookmark icon -->
             <svg class="mr-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
@@ -65,16 +65,36 @@
       <!-- Welcome Section -->
       <section class="text-center mb-5">
         <h1 class="font-weight-bold mb-2">Willkommen bei LeseForum</h1>
-        <p class="text-muted">Melde dich an, um Bücher zu bewerten und deine Leseliste zu speichern.</p>
+        <p class="text-muted" id="auth-guest-subtitle">Melde dich an, um Bücher zu bewerten und deine Leseliste zu speichern.</p>
       </section>
 
+      <!-- Already Logged-in Card -->
+      <div class="row justify-content-center d-none" id="auth-logged-in-section">
+        <div class="col-lg-6 col-md-8 mb-4">
+          <div class="auth-card text-center">
+            <div class="d-inline-flex align-items-center justify-content-center mb-3">
+              <span class="user-avatar mr-2" id="logged-in-avatar"></span>
+              <span class="h5 font-weight-bold mb-0" id="logged-in-username"></span>
+            </div>
+            <h2 class="h4 font-weight-bold mb-2">Du bist bereits angemeldet</h2>
+            <p class="text-muted mb-4">Deine Sitzung ist aktiv. Du kannst direkt zum Katalog wechseln oder dich hier abmelden.</p>
+            <div id="logged-in-logout-error" class="alert alert-danger d-none text-left" role="alert"></div>
+            <div class="d-flex justify-content-center">
+              <a href="index.html" class="btn btn-brand-primary mr-3">Zur Startseite</a>
+              <button type="button" class="btn btn-brand-dark" id="page-logout-btn">Abmelden</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Auth Cards Row -->
-      <div class="row justify-content-center">
+      <div class="row justify-content-center" id="auth-forms-row">
         <!-- Login Card -->
         <div class="col-lg-5 col-md-6 mb-4">
           <div class="auth-card h-100">
             <h2 class="h4 font-weight-bold mb-4">Anmelden</h2>
-            <form action="book-detail.html" method="get">
+            <form id="login-form" novalidate>
+              <div id="login-error" class="alert alert-danger d-none" role="alert"></div>
               <div class="form-group mb-3">
                 <label for="login-username">Benutzername</label>
                 <input type="text" class="form-control" id="login-username" name="username" placeholder="z. B. leseratte42" required>
@@ -92,14 +112,15 @@
         <div class="col-lg-5 col-md-6 mb-4">
           <div class="auth-card h-100">
             <h2 class="h4 font-weight-bold mb-4">Neu hier? Registrieren</h2>
-            <form action="book-detail.html" method="get">
+            <form id="register-form" novalidate>
+              <div id="register-error" class="alert alert-danger d-none" role="alert"></div>
               <div class="form-group mb-3">
                 <label for="register-username">Benutzername wählen</label>
-                <input type="text" class="form-control" id="register-username" name="username" placeholder="Benutzername" required>
+                <input type="text" class="form-control" id="register-username" name="username" placeholder="Benutzername (3–32 Zeichen)" required>
               </div>
               <div class="form-group mb-4">
                 <label for="register-password">Passwort wählen</label>
-                <input type="password" class="form-control" id="register-password" name="password" placeholder="Passwort" required>
+                <input type="password" class="form-control" id="register-password" name="password" placeholder="Mindestens 8 Zeichen" required>
               </div>
               <button type="submit" class="btn btn-brand-primary btn-block">Konto erstellen</button>
             </form>
@@ -124,5 +145,7 @@
 
   <script src="vendor/js/jquery.min.js"></script>
   <script src="vendor/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login-register.js"></script>
 </body>
 </html>
