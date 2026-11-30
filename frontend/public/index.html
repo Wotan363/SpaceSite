@@ -6,7 +6,6 @@
   <title>LeseForum - Alle Bücher</title>
   <link rel="stylesheet" href="vendor/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/covers.css">
   <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
@@ -48,74 +47,19 @@
     <div class="container">
       <div class="row">
 
-        <!-- Filter. Tut im Prototyp noch nichts, wird in Abgabe 3 dynamisch -->
+        <!-- Filter Genres kommen aus der API -->
         <aside class="col-lg-3 mb-4">
           <div class="filter-card">
             <div class="filter-title">Filter</div>
 
             <div class="mb-4">
               <div class="filter-group-title">Genre</div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-fantasy" checked>
-                <label class="custom-control-label" for="genre-fantasy">Fantasy</label>
-              </div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-science-fiction" checked>
-                <label class="custom-control-label" for="genre-science-fiction">Science-Fiction</label>
-              </div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-krimi-thriller">
-                <label class="custom-control-label" for="genre-krimi-thriller">Krimi &amp; Thriller</label>
-              </div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-romance">
-                <label class="custom-control-label" for="genre-romance">Romance</label>
-              </div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-sachbuch">
-                <label class="custom-control-label" for="genre-sachbuch">Sachbuch</label>
-              </div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-klassiker">
-                <label class="custom-control-label" for="genre-klassiker">Klassiker</label>
-              </div>
-              <div class="custom-control custom-checkbox mb-2">
-                <input type="checkbox" class="custom-control-input" id="genre-humor">
-                <label class="custom-control-label" for="genre-humor">Humor</label>
-              </div>
+              <div id="genre-filter"></div>
             </div>
 
-            <div class="mb-4">
-              <div class="filter-group-title">Bewertung</div>
-              <div class="custom-control custom-radio mb-2">
-                <input type="radio" class="custom-control-input" id="rating-4" name="rating">
-                <label class="custom-control-label" for="rating-4">ab 4 Sternen</label>
-              </div>
-              <div class="custom-control custom-radio mb-2">
-                <input type="radio" class="custom-control-input" id="rating-3" name="rating">
-                <label class="custom-control-label" for="rating-3">ab 3 Sternen</label>
-              </div>
-              <div class="custom-control custom-radio mb-2">
-                <input type="radio" class="custom-control-input" id="rating-all" name="rating" checked>
-                <label class="custom-control-label" for="rating-all">Alle</label>
-              </div>
-            </div>
-
-            <div class="mb-4">
-              <div class="filter-group-title">Erscheinungsjahr</div>
-              <div class="form-row">
-                <div class="col">
-                  <input type="number" class="form-control" placeholder="von" aria-label="Erscheinungsjahr von">
-                </div>
-                <div class="col">
-                  <input type="number" class="form-control" placeholder="bis" aria-label="Erscheinungsjahr bis">
-                </div>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-brand-primary btn-block">Filter anwenden</button>
+            <button type="button" class="btn btn-brand-primary btn-block" id="filter-apply">Filter anwenden</button>
             <div class="text-center mt-3">
-              <a href="#" class="filter-reset">Zurücksetzen</a>
+              <a href="#" class="filter-reset" id="filter-reset">Zurücksetzen</a>
             </div>
           </div>
         </aside>
@@ -125,175 +69,23 @@
           <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
               <h1 class="catalog-title">Alle Bücher</h1>
-              <small class="text-muted">12 Bücher angezeigt</small>
+              <small class="text-muted" id="book-count">Bücher werden geladen&hellip;</small>
             </div>
             <div class="d-flex align-items-center">
               <label for="sort" class="text-muted small mb-0 mr-2">Sortieren nach</label>
               <select id="sort" class="custom-select sort-select">
-                <option selected>Beliebtheit</option>
-                <option>Beste Bewertung</option>
-                <option>Erscheinungsjahr</option>
-                <option>Titel A&ndash;Z</option>
+                <option value="title-asc" selected>Titel A&ndash;Z</option>
+                <option value="title-desc">Titel Z&ndash;A</option>
               </select>
             </div>
           </div>
 
-          <!-- Die 12 Buchkarten, Daten sind fest eingetragen -->
-          <div class="row">
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-windes">
-                  <span class="book-cover-name">Der Name des Windes</span>
-                  <span class="book-cover-writer">Patrick Rothfuss</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Fantasy</span>
-                  <span class="rating">&#9733; 4,5</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-dune">
-                  <span class="book-cover-name">Dune</span>
-                  <span class="book-cover-writer">Frank Herbert</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Science-Fiction</span>
-                  <span class="rating">&#9733; 4,3</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-sapiens">
-                  <span class="book-cover-name">Sapiens</span>
-                  <span class="book-cover-writer">Yuval Noah Harari</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Sachbuch</span>
-                  <span class="rating">&#9733; 4,4</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-ringe">
-                  <span class="book-cover-name">Der Herr der Ringe</span>
-                  <span class="book-cover-writer">J.R.R. Tolkien</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Fantasy</span>
-                  <span class="rating">&#9733; 4,7</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-parfum">
-                  <span class="book-cover-name">Das Parfum</span>
-                  <span class="book-cover-writer">Patrick Süskind</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Klassiker</span>
-                  <span class="rating">&#9733; 4,2</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-sakrileg">
-                  <span class="book-cover-name">Sakrileg</span>
-                  <span class="book-cover-writer">Dan Brown</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Krimi</span>
-                  <span class="rating">&#9733; 3,8</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-schwarm">
-                  <span class="book-cover-name">Der Schwarm</span>
-                  <span class="book-cover-writer">Frank Schätzing</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Thriller</span>
-                  <span class="rating">&#9733; 4,0</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-kaenguru">
-                  <span class="book-cover-name">Die Känguru-Chroniken</span>
-                  <span class="book-cover-writer">Marc-Uwe Kling</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Humor</span>
-                  <span class="rating">&#9733; 4,4</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-stolz">
-                  <span class="book-cover-name">Stolz und Vorurteil</span>
-                  <span class="book-cover-writer">Jane Austen</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Romance</span>
-                  <span class="rating">&#9733; 4,3</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-habits">
-                  <span class="book-cover-name">Atomic Habits</span>
-                  <span class="book-cover-writer">James Clear</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Sachbuch</span>
-                  <span class="rating">&#9733; 4,3</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-verwandlung">
-                  <span class="book-cover-name">Die Verwandlung</span>
-                  <span class="book-cover-writer">Franz Kafka</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Klassiker</span>
-                  <span class="rating">&#9733; 4,0</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-xl-3 mb-4">
-              <a href="book-detail.html" class="book-card">
-                <div class="book-cover cover-feuer">
-                  <span class="book-cover-name">Kleine Feuer überall</span>
-                  <span class="book-cover-writer">Celeste Ng</span>
-                </div>
-                <div class="book-card-meta">
-                  <span>Roman</span>
-                  <span class="rating">&#9733; 4,1</span>
-                </div>
-              </a>
-            </div>
-          </div>
+          <!-- Buchkarten werden in landing.js gebaut -->
+          <div class="row" id="book-grid"></div>
 
-          <!-- Seitenzahlen, noch ohne Funktion -->
+          <!-- Seitenzahlen -->
           <nav aria-label="Seitenwahl" class="mt-3">
-            <ul class="pagination justify-content-center">
-              <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
-              <li class="page-item"><a class="page-link" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item"><a class="page-link" href="#" aria-label="Weiter">&rsaquo;</a></li>
-            </ul>
+            <ul class="pagination justify-content-center flex-wrap" id="pagination"></ul>
           </nav>
         </section>
 
@@ -312,5 +104,6 @@
   <script src="vendor/js/jquery.min.js"></script>
   <script src="vendor/js/bootstrap.bundle.min.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>
