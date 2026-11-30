@@ -187,12 +187,15 @@ function resetFilter() {
   loadBooks();
 }
 
+// Läuft erst wenn das HTML fertig geladen ist dann Genres und Bücher holen und die Klicks verbinden
 jQuery(function () {
   loadGenres();
   loadBooks();
 
+  // Filter anwenden holt die Bücher zu den angehakten Genres
   jQuery('#filter-apply').on('click', applyFilter);
 
+  // preventDefault weil der Link sonst zu # springt und die Seite nach oben scrollt
   jQuery('#filter-reset').on('click', function (event) {
     event.preventDefault();
     resetFilter();
