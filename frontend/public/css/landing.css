@@ -39,17 +39,6 @@
   border-color: var(--primary-color);
 }
 
-.filter-card .form-control {
-  border-color: var(--border-color);
-  border-radius: 8px;
-  font-size: 0.9rem;
-}
-
-.filter-card .form-control:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 0.2rem rgba(59, 56, 224, 0.15);
-}
-
 .filter-card .btn {
   padding: 0.6rem 1rem;
   font-weight: 600;
@@ -80,7 +69,7 @@
   font-size: 0.9rem;
 }
 
-/* Buchkarten. Die Cover sind nur farbige Flächen, keine echten Bilder */
+/* Buchkarten kommen aus landing.js */
 .book-card {
   display: block;
   color: var(--text-main);
@@ -97,41 +86,39 @@
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
-/* 2:3 ist das übliche Buchformat, min-height als Rückfall für alte Browser */
+/* 2:3 ist das übliche Buchformat und die graue Fläche sieht man solange das Bild lädt */
 .book-cover {
   aspect-ratio: 2 / 3;
-  min-height: 200px;
   border-radius: 8px;
-  color: #ffffff;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  overflow: hidden;
+  background-color: var(--border-color);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.book-cover-name {
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1.2;
+/* Bild füllt die ganze Fläche und wenn das Format nicht passt wird am Rand abgeschnitten */
+.book-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.book-cover-writer {
-  font-size: 0.78rem;
-  font-weight: 500;
+/* Lange Titel nach zwei Zeilen abschneiden sonst sind die Karten unterschiedlich hoch */
+.book-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
+.book-card-author,
 .book-card-meta {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.4rem;
   font-size: 0.78rem;
   color: var(--text-muted);
-}
-
-.book-card-meta .rating {
-  color: #000000;
-  font-weight: 700;
 }
 
 /* Seitenzahlen unter dem Raster */
