@@ -74,27 +74,6 @@ main {
   z-index: 5;
 }
 
-/* Category Navigation */
-.nav-categories {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.nav-categories .nav-link {
-  color: #1a1e24;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.5rem 0.65rem;
-}
-
-.nav-categories .nav-link:hover {
-  color: var(--primary-color);
-}
-
-.nav-categories .nav-link.nav-highlight {
-  color: var(--primary-color);
-  font-weight: 700;
-}
-
 /* Custom Buttons */
 .btn-brand-dark {
   background-color: var(--dark-btn-color);
@@ -237,6 +216,14 @@ main {
 .site-breadcrumb .breadcrumb-item.active {
   color: var(--text-main);
   font-weight: 500;
+}
+
+/* Book Detail Cover */
+.book-detail-cover {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* Book Cover Placeholder */
@@ -387,25 +374,42 @@ main {
   line-height: 1.2;
 }
 
-.rating-progress-track {
+.rating-progress-bar {
   flex-grow: 1;
+  height: 10px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e9ecef;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.rating-progress-bar::-webkit-progress-bar {
   background-color: #e9ecef;
   border-radius: 10px;
-  height: 10px;
-  overflow: hidden;
 }
 
-.rating-progress-fill {
+.rating-progress-bar::-webkit-progress-value {
   background-color: var(--primary-color);
-  height: 100%;
   border-radius: 10px;
 }
 
-.rating-fill-5 { width: 75%; }
-.rating-fill-4 { width: 30%; }
-.rating-fill-3 { width: 10%; }
-.rating-fill-2 { width: 2%; }
-.rating-fill-1 { width: 2%; }
+.rating-progress-bar::-moz-progress-bar {
+  background-color: var(--primary-color);
+  border-radius: 10px;
+}
+
+.rating-progress-count {
+  width: 32px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.review-comment {
+  white-space: pre-line;
+}
 
 .review-item {
   border-bottom: 1px solid var(--border-color);

@@ -1,10 +1,11 @@
 # SpaceSite - Frontend
 
-Statischer HTML/CSS-Prototyp (Meilenstein 2) für das Praktikum *Web-Anwendungen* (WS 2026/2027).
+Frontend für das Praktikum *Web-Anwendungen* (WS 2026/2027), umgesetzt mit HTML5, CSS3, JavaScript, jQuery und Bootstrap 4.6.2.
 
 ## Voraussetzungen
 
-- [Node.js](https://nodejs.org/) (Version 16 oder neuer)
+- [Node.js](https://nodejs.org/) (Version 20 oder neuer, siehe Backend-README)
+- Laufender Backend-Server auf `http://localhost:8000`
 
 ## Installation
 
@@ -30,10 +31,8 @@ Der Server läuft standardmäßig auf Port 3000: `http://localhost:3000`
 
 Nach dem Starten des Servers können folgende Ansichten im Browser aufgerufen werden:
 
-- **Login & Registrierung**: `http://localhost:3000/login-register.html`
-- **Buch-Einzelansicht (Eingeloggt)**: `http://localhost:3000/book-detail.html`
-- **Buch-Einzelansicht (In Leseliste)**: `http://localhost:3000/book-detail-added.html`
-- **Buch-Einzelansicht (Gast)**: `http://localhost:3000/book-detail-guest.html`
 - **Landing Page (Katalog)**: `http://localhost:3000/index.html`
+- **Buch-Einzelansicht**: `http://localhost:3000/book-detail.html?id=<BUCH_ID>`
 - **Leseliste**: `http://localhost:3000/reading-list.html`
+- **Login & Registrierung**: `http://localhost:3000/login-register.html`
 - **Impressum**: `http://localhost:3000/impressum.html`

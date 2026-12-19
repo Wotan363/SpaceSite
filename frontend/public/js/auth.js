@@ -140,6 +140,16 @@ function logoutUser(onError) {
     .fail(handleLogoutError);
 }
 
+// Redirect to index.html with the entered search query when pressing Enter
+function handleHeaderSearchKeydown(event) {
+  if (event.key !== 'Enter') {
+    return;
+  }
+  event.preventDefault();
+  const search = jQuery('#search-input').val().trim();
+  window.location.href = search ? 'index.html?q=' + encodeURIComponent(search) : 'index.html';
+}
+
 // Trigger logout when clicking the Abmelden button in the header dropdown
 function handleHeaderLogoutClick() {
   logoutUser();
@@ -149,6 +159,15 @@ function handleHeaderLogoutClick() {
 function initAuth() {
   // Use delegated click listener because #header-logout-btn is added dynamically
   jQuery(document).on('click', '#header-logout-btn', handleHeaderLogoutClick);
+
+  // index.html and reading-list.html already register their own search handlers
+  const path = window.location.pathname;
+  const isIndexPage = path === '/' || path.endsWith('/index.html');
+  const isReadingListPage = path.endsWith('/reading-list.html');
+  if (!isIndexPage && !isReadingListPage) {
+    jQuery('#search-input').on('keydown', handleHeaderSearchKeydown);
+  }
+
   loadSession();
 }
 
