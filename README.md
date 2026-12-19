@@ -26,6 +26,7 @@ Some catalogue ISBNs and cover references were researched and entered with assis
 ## Documentation
 
 - [Backend commands and setup](backend/README.md)
+- [Frontend setup and pages](frontend/README.md)
 - [Importable Postman collection](backend/postman/SpaceSite.postman_collection.json)
 - [Catalogue data notes and AI assistance disclosure](docs/CATALOGUE_DATA.md)
 

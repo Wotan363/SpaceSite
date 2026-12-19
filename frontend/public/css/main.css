@@ -74,27 +74,6 @@ main {
   z-index: 5;
 }
 
-/* Category Navigation */
-.nav-categories {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.nav-categories .nav-link {
-  color: #1a1e24;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.5rem 0.65rem;
-}
-
-.nav-categories .nav-link:hover {
-  color: var(--primary-color);
-}
-
-.nav-categories .nav-link.nav-highlight {
-  color: var(--primary-color);
-  font-weight: 700;
-}
-
 /* Custom Buttons */
 .btn-brand-dark {
   background-color: var(--dark-btn-color);
