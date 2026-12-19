@@ -239,6 +239,14 @@ main {
   font-weight: 500;
 }
 
+/* Book Detail Cover */
+.book-detail-cover {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
 /* Book Cover Placeholder */
 .book-cover-placeholder {
   background-color: #1e3a5f;
