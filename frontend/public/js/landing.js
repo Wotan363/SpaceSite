@@ -189,7 +189,7 @@ function createGenreCheckbox(genre, index) {
 }
 
 // Antwort kommt als [{ "genre": "Fantasy" }, ...]
-function loadGenres() {
+function loadGenres(initialGenre) {
   jQuery.ajax({
     url: API_URL + '/books/genres',
     method: 'GET',
@@ -198,12 +198,28 @@ function loadGenres() {
     .done(function (genres) {
       const container = jQuery('#genre-filter');
       container.empty();
+      let matched = false;
       genres.forEach(function (entry, index) {
-        container.append(createGenreCheckbox(entry.genre, index));
+        const checkboxRow = createGenreCheckbox(entry.genre, index);
+        if (initialGenre && entry.genre === initialGenre) {
+          checkboxRow.find('input').prop('checked', true);
+          matched = true;
+        }
+        container.append(checkboxRow);
       });
+      if (initialGenre) {
+        if (matched) {
+          applyFilter();
+        } else {
+          loadBooks();
+        }
+      }
     })
     .fail(function () {
       jQuery('#genre-filter').html('<p class="text-danger small mb-0">Genres konnten nicht geladen werden.</p>');
+      if (initialGenre) {
+        loadBooks();
+      }
     });
 }
 
@@ -265,14 +281,21 @@ function resetFilter() {
 
 // Läuft erst wenn das HTML fertig geladen ist dann Genres und Bücher holen und die Klicks verbinden
 jQuery(function () {
-  loadGenres();
+  // Von der Leseliste kommt die Suche als index.html?q=..., von der Detailseite das Genre als index.html?genre=...
+  const params = new URLSearchParams(window.location.search);
+  const searchFromUrl = params.get('q');
+  const genreFromUrl = params.get('genre');
+  const trimmedGenre = genreFromUrl ? genreFromUrl.trim() : '';
 
-  // Von der Leseliste kommt die Suche als index.html?q=... dann gleich suchen statt alle Bücher
-  const searchFromUrl = new URLSearchParams(window.location.search).get('q');
+  loadGenres(trimmedGenre);
+
   if (searchFromUrl && searchFromUrl.trim()) {
     jQuery('#search-input').val(searchFromUrl.trim());
     startSearch();
     // ?q= aus der Adresse nehmen sonst kommt die Suche nach Zurücksetzen und F5 wieder
+    window.history.replaceState(null, '', 'index.html');
+  } else if (trimmedGenre) {
+    // ?genre= ebenfalls aus der Adresse nehmen; applyFilter läuft sobald die Genres geladen sind
     window.history.replaceState(null, '', 'index.html');
   } else {
     loadBooks();
