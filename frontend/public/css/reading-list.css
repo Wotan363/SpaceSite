@@ -46,14 +46,27 @@
   width: 52px;
   height: 78px;
   border-radius: 4px;
-  color: #ffffff;
-  font-size: 0.6rem;
-  font-weight: 700;
-  line-height: 1.15;
-  padding: 0.3rem;
+  overflow: hidden;
+  background-color: var(--border-color);
   margin-right: 1rem;
-  display: flex;
-  align-items: flex-end;
+}
+
+/* Bild füllt das kleine Cover und wird am Rand abgeschnitten wenn das Format nicht passt */
+.mini-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hinweis wenn die Liste leer ist oder ein Filter nichts findet */
+.reading-list-empty {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
 }
 
 .reading-item-title {
