@@ -8,6 +8,8 @@ const CHECK_ICON =
 let currentBookId = null;
 let isInReadingList = false;
 let isUpdatingReadingList = false;
+let currentReviews = [];
+let reviewFormPrefilled = false;
 
 // Read and validate the book ID from the URL query parameter (?id=...)
 function parseBookIdFromUrl() {
@@ -81,6 +83,7 @@ function renderBookDetails(book) {
 // Handle successful GET /api/books/:id response
 function handleBookSuccess(book) {
   renderBookDetails(book);
+  loadReviews();
 }
 
 // Handle failed GET /api/books/:id response
@@ -231,8 +234,234 @@ function handleReadingListButtonClick() {
     .fail(handleReadingListActionError);
 }
 
+// Show an error alert inside the review form card
+function showReviewError(message) {
+  jQuery('#review-success').text('').addClass('d-none');
+  jQuery('#review-error').text(message).removeClass('d-none');
+}
+
+// Show a confirmation alert inside the review form card
+function showReviewSuccess(message) {
+  jQuery('#review-error').text('').addClass('d-none');
+  jQuery('#review-success').text(message).removeClass('d-none');
+}
+
+// Hide both review form alert boxes
+function clearReviewAlerts() {
+  jQuery('#review-error').text('').addClass('d-none');
+  jQuery('#review-success').text('').addClass('d-none');
+}
+
+// Build a 5-character star string for a rating between 1 and 5
+function formatStars(rating) {
+  let stars = '';
+  for (let i = 1; i <= 5; i++) {
+    stars += i <= rating ? '★' : '☆';
+  }
+  return stars;
+}
+
+// Find the signed-in user's own review inside the loaded reviews array
+function findMyReview(reviews) {
+  if (!currentUser) {
+    return null;
+  }
+  for (let i = 0; i < reviews.length; i++) {
+    if (reviews[i].username === currentUser.username) {
+      return reviews[i];
+    }
+  }
+  return null;
+}
+
+// Pre-fill the review form when the signed-in user already reviewed this book
+function syncReviewForm() {
+  const myReview = findMyReview(currentReviews);
+
+  if (myReview) {
+    jQuery('#review-form-title').text('Deine Bewertung bearbeiten');
+    jQuery('#review-submit-btn').text('Bewertung aktualisieren');
+    if (!reviewFormPrefilled) {
+      jQuery('#review-rating').val(String(myReview.rating));
+      jQuery('#review-text').val(myReview.comment || '');
+      reviewFormPrefilled = true;
+    }
+    return;
+  }
+
+  jQuery('#review-form-title').text('Deine Bewertung schreiben');
+  jQuery('#review-submit-btn').text('Bewertung absenden');
+}
+
+// Show either the review form (logged in) or the login prompt (guest)
+function updateReviewAccess(user) {
+  if (user) {
+    jQuery('#review-login-prompt').addClass('d-none');
+    jQuery('#review-form-card').removeClass('d-none');
+    syncReviewForm();
+    return;
+  }
+
+  reviewFormPrefilled = false;
+  clearReviewAlerts();
+  jQuery('#review-form-card').addClass('d-none');
+  jQuery('#review-login-prompt').removeClass('d-none');
+}
+
+// Render average rating, star distribution bars, and the list of reviews
+function renderReviews(reviews) {
+  currentReviews = reviews;
+  const total = reviews.length;
+  const counts = [0, 0, 0, 0, 0, 0];
+  let sum = 0;
+
+  for (let i = 0; i < total; i++) {
+    const rating = reviews[i].rating;
+    if (rating >= 1 && rating <= 5) {
+      counts[rating]++;
+      sum += rating;
+    }
+  }
+
+  if (total === 0) {
+    jQuery('#book-rating-score').text('').addClass('d-none');
+    jQuery('#book-rating-count').text('Noch keine Bewertungen');
+    jQuery('#reviews-average').text('–');
+    jQuery('#reviews-total-label').text('Noch keine Bewertungen');
+  } else {
+    const averageText = (sum / total).toFixed(1).replace('.', ',');
+    const reviewLabel = total === 1 ? '1 Bewertung' : total + ' Bewertungen';
+
+    jQuery('#book-rating-score').text('★ ' + averageText).removeClass('d-none');
+    jQuery('#book-rating-count').text('Durchschnitt aus ' + reviewLabel);
+    jQuery('#reviews-average').text(averageText);
+    jQuery('#reviews-total-label').text('von 5 Sternen (' + reviewLabel + ')');
+  }
+
+  // Update each star bar and count using HTML5 <progress> value (0–100)
+  for (let star = 1; star <= 5; star++) {
+    const percent = total > 0 ? Math.round((counts[star] / total) * 100) : 0;
+    jQuery('#rating-bar-' + star).val(percent);
+    jQuery('#rating-count-' + star).text(counts[star]);
+  }
+
+  // Rebuild the reviews list using .text() so user input cannot be interpreted as HTML
+  const list = jQuery('#reviews-list');
+  list.empty();
+
+  if (total === 0) {
+    list.append(jQuery('<p class="text-muted mb-0"></p>').text('Noch keine Bewertungen für dieses Buch vorhanden.'));
+  } else {
+    for (let i = 0; i < total; i++) {
+      const review = reviews[i];
+      const item = jQuery('<div class="review-item"></div>');
+      const header = jQuery('<div class="d-flex justify-content-between align-items-center mb-1"></div>')
+        .append(jQuery('<strong class="text-dark"></strong>').text(review.username));
+      const stars = jQuery('<div class="text-dark mb-2"></div>').text(formatStars(review.rating));
+
+      item.append(header, stars);
+      if (review.comment) {
+        item.append(jQuery('<p class="text-muted mb-0 review-comment"></p>').text(review.comment));
+      }
+      list.append(item);
+    }
+  }
+
+  syncReviewForm();
+}
+
+// Handle successful GET /api/books/:id/reviews response
+function handleReviewsSuccess(reviews) {
+  renderReviews(reviews);
+}
+
+// Handle failed GET /api/books/:id/reviews response
+function handleReviewsError() {
+  jQuery('#reviews-list').html('<p class="text-danger mb-0">Bewertungen konnten nicht geladen werden.</p>');
+}
+
+// Fetch all public reviews for the current book
+function loadReviews() {
+  if (!currentBookId) {
+    return;
+  }
+
+  jQuery.ajax({
+    url: API_URL + '/books/' + currentBookId + '/reviews',
+    method: 'GET',
+    dataType: 'json'
+  })
+    .done(handleReviewsSuccess)
+    .fail(handleReviewsError);
+}
+
+// Handle successful PUT /api/books/:id/reviews response
+function handleSaveReviewSuccess() {
+  jQuery('#review-submit-btn').prop('disabled', false);
+  reviewFormPrefilled = true;
+  showReviewSuccess('Deine Bewertung wurde gespeichert.');
+  loadReviews();
+}
+
+// Handle failed PUT /api/books/:id/reviews response
+function handleSaveReviewError(response) {
+  jQuery('#review-submit-btn').prop('disabled', false);
+
+  if (response && response.status === 401) {
+    window.location.href = 'login-register.html';
+    return;
+  }
+  if (response && response.status === 400) {
+    showReviewError('Bitte wähle 1 bis 5 Sterne und maximal 2000 Zeichen für die Rezension.');
+    return;
+  }
+  showReviewError('Die Bewertung konnte nicht gespeichert werden. Bitte versuche es erneut.');
+}
+
+// Submit or update the signed-in user's review for the current book
+function handleReviewSubmit(event) {
+  event.preventDefault();
+  clearReviewAlerts();
+
+  if (!currentUser) {
+    window.location.href = 'login-register.html';
+    return;
+  }
+
+  const rating = Number(jQuery('#review-rating').val());
+  const commentText = jQuery('#review-text').val().trim();
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    showReviewError('Bitte wähle eine Bewertung zwischen 1 und 5 Sternen.');
+    return;
+  }
+  if (commentText.length > 2000) {
+    showReviewError('Die Rezension darf höchstens 2000 Zeichen lang sein.');
+    return;
+  }
+
+  jQuery('#review-submit-btn').prop('disabled', true);
+
+  jQuery.ajax({
+    url: API_URL + '/books/' + currentBookId + '/reviews',
+    method: 'PUT',
+    contentType: 'application/json',
+    dataType: 'json',
+    xhrFields: { withCredentials: true },
+    headers: { 'X-CSRF-Token': csrfToken || '' },
+    data: JSON.stringify({
+      rating: rating,
+      comment: commentText.length > 0 ? commentText : null
+    })
+  })
+    .done(handleSaveReviewSuccess)
+    .fail(handleSaveReviewError);
+}
+
 // React when auth.js finishes checking the session or logs the user out
 function handleAuthChanged(user) {
+  updateReviewAccess(user);
+
   if (user) {
     loadReadingListStatus();
     return;
@@ -255,6 +484,7 @@ function initBookDetailPage() {
   }
 
   jQuery('#btn-add-reading-list').on('click', handleReadingListButtonClick);
+  jQuery('#review-form').on('submit', handleReviewSubmit);
   loadBook();
 }
 

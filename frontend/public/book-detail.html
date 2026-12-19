@@ -80,6 +80,13 @@
               <h1 class="font-weight-bold mb-1" id="book-title"></h1>
               <p class="text-muted mb-3" id="book-author"></p>
 
+              <!-- Rating score and reviews link -->
+              <div class="d-flex align-items-center mb-4">
+                <span class="rating-score mr-2 d-none" id="book-rating-score"></span>
+                <span class="text-muted mr-3" id="book-rating-count">Noch keine Bewertungen</span>
+                <a href="#reviews-section" class="text-dark font-weight-bold">Zu den Bewertungen</a>
+              </div>
+
               <!-- Metadata grid -->
               <div class="metadata-grid">
                 <div class="row">
@@ -126,45 +133,40 @@
             <div class="col-lg-5 col-md-6 mb-4">
               <div class="review-card h-100">
                 <div class="d-flex align-items-baseline mb-4">
-                  <span class="font-weight-bold display-4 mr-3">4,5</span>
-                  <span class="text-muted">von 5 Sternen</span>
+                  <span class="font-weight-bold display-4 mr-3" id="reviews-average">&ndash;</span>
+                  <span class="text-muted" id="reviews-total-label">Noch keine Bewertungen</span>
                 </div>
 
                 <!-- Rating progress bars -->
                 <div class="rating-progress-list">
                   <div class="rating-progress-row">
                     <div class="rating-progress-label">5 Sterne</div>
-                    <div class="rating-progress-track">
-                      <div class="rating-progress-fill rating-fill-5"></div>
-                    </div>
+                    <progress class="rating-progress-bar" max="100" value="0" id="rating-bar-5"></progress>
+                    <div class="rating-progress-count" id="rating-count-5">0</div>
                   </div>
 
                   <div class="rating-progress-row">
                     <div class="rating-progress-label">4 Sterne</div>
-                    <div class="rating-progress-track">
-                      <div class="rating-progress-fill rating-fill-4"></div>
-                    </div>
+                    <progress class="rating-progress-bar" max="100" value="0" id="rating-bar-4"></progress>
+                    <div class="rating-progress-count" id="rating-count-4">0</div>
                   </div>
 
                   <div class="rating-progress-row">
                     <div class="rating-progress-label">3 Sterne</div>
-                    <div class="rating-progress-track">
-                      <div class="rating-progress-fill rating-fill-3"></div>
-                    </div>
+                    <progress class="rating-progress-bar" max="100" value="0" id="rating-bar-3"></progress>
+                    <div class="rating-progress-count" id="rating-count-3">0</div>
                   </div>
 
                   <div class="rating-progress-row">
                     <div class="rating-progress-label">2 Sterne</div>
-                    <div class="rating-progress-track">
-                      <div class="rating-progress-fill rating-fill-2"></div>
-                    </div>
+                    <progress class="rating-progress-bar" max="100" value="0" id="rating-bar-2"></progress>
+                    <div class="rating-progress-count" id="rating-count-2">0</div>
                   </div>
 
                   <div class="rating-progress-row">
                     <div class="rating-progress-label">1 Stern</div>
-                    <div class="rating-progress-track">
-                      <div class="rating-progress-fill rating-fill-1"></div>
-                    </div>
+                    <progress class="rating-progress-bar" max="100" value="0" id="rating-bar-1"></progress>
+                    <div class="rating-progress-count" id="rating-count-1">0</div>
                   </div>
                 </div>
               </div>
@@ -172,9 +174,11 @@
 
             <!-- Write review card -->
             <div class="col-lg-7 col-md-6 mb-4">
-              <div class="review-card h-100">
-                <h3 class="h5 font-weight-bold mb-3">Deine Bewertung schreiben</h3>
-                <form action="#" method="post">
+              <div class="review-card h-100 d-none" id="review-form-card">
+                <h3 class="h5 font-weight-bold mb-3" id="review-form-title">Deine Bewertung schreiben</h3>
+                <div id="review-error" class="alert alert-danger d-none" role="alert"></div>
+                <div id="review-success" class="alert alert-success d-none" role="alert"></div>
+                <form id="review-form" novalidate>
                   <div class="form-group mb-3">
                     <label for="review-rating" class="font-weight-bold">Sterne</label>
                     <select class="form-control" id="review-rating" name="rating">
@@ -188,52 +192,29 @@
 
                   <div class="form-group mb-3">
                     <label for="review-text" class="font-weight-bold">Rezension</label>
-                    <textarea class="form-control" id="review-text" name="review" rows="4" placeholder="Was hat dir gefallen, was nicht?"></textarea>
+                    <textarea class="form-control" id="review-text" name="review" rows="4" maxlength="2000" placeholder="Was hat dir gefallen, was nicht?"></textarea>
                   </div>
 
-                  <button type="submit" class="btn btn-brand-dark px-4 py-2">Bewertung absenden</button>
+                  <button type="submit" class="btn btn-brand-dark px-4 py-2" id="review-submit-btn">Bewertung absenden</button>
                 </form>
+              </div>
+
+              <!-- Guest write review login prompt card -->
+              <div class="h-100 d-none" id="review-login-prompt">
+                <div class="review-card h-100 text-center d-flex flex-column justify-content-center align-items-center py-5">
+                  <h3 class="h5 font-weight-bold mb-3">Deine Bewertung schreiben</h3>
+                  <p class="text-muted mb-4">
+                    Möchtest du dieses Buch bewerten? Melde dich an, um eine Rezension und Sterne zu vergeben.
+                  </p>
+                  <a href="login-register.html" class="btn btn-brand-primary px-4 py-2">Anmelden</a>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Existing reviews list -->
-          <div class="reviews-list">
-            <!-- Review 1 -->
-            <div class="review-item">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <strong class="text-dark">buecherwurm_anna</strong>
-                <span class="text-muted small">12.10.2026</span>
-              </div>
-              <div class="text-dark mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <p class="text-muted mb-0">
-                Beispielrezension: Sehr atmosphärisch erzählt, das Magiesystem wirkt durchdacht. Das Tempo ist ruhig, passt aber zur Geschichte.
-              </p>
-            </div>
-
-            <!-- Review 2 -->
-            <div class="review-item">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <strong class="text-dark">max_liest</strong>
-                <span class="text-muted small">03.10.2026</span>
-              </div>
-              <div class="text-dark mb-2">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-              <p class="text-muted mb-0">
-                Beispielrezension: Starker Anfang, im Mittelteil etwas langatmig. Insgesamt trotzdem lesenswert.
-              </p>
-            </div>
-
-            <!-- Review 3 -->
-            <div class="review-item">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <strong class="text-dark">fantasy_fan_99</strong>
-                <span class="text-muted small">27.09.2026</span>
-              </div>
-              <div class="text-dark mb-2">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
-              <p class="text-muted mb-0">
-                Beispielrezension: Schöne Sprache, mir fehlte aber ein klarerer Handlungsbogen.
-              </p>
-            </div>
+          <div class="reviews-list" id="reviews-list">
+            <p class="text-muted mb-0">Bewertungen werden geladen&hellip;</p>
           </div>
         </section>
       </div>

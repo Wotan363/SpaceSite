@@ -395,25 +395,42 @@ main {
   line-height: 1.2;
 }
 
-.rating-progress-track {
+.rating-progress-bar {
   flex-grow: 1;
+  height: 10px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e9ecef;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.rating-progress-bar::-webkit-progress-bar {
   background-color: #e9ecef;
   border-radius: 10px;
-  height: 10px;
-  overflow: hidden;
 }
 
-.rating-progress-fill {
+.rating-progress-bar::-webkit-progress-value {
   background-color: var(--primary-color);
-  height: 100%;
   border-radius: 10px;
 }
 
-.rating-fill-5 { width: 75%; }
-.rating-fill-4 { width: 30%; }
-.rating-fill-3 { width: 10%; }
-.rating-fill-2 { width: 2%; }
-.rating-fill-1 { width: 2%; }
+.rating-progress-bar::-moz-progress-bar {
+  background-color: var(--primary-color);
+  border-radius: 10px;
+}
+
+.rating-progress-count {
+  width: 32px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.review-comment {
+  white-space: pre-line;
+}
 
 .review-item {
   border-bottom: 1px solid var(--border-color);
