@@ -10,6 +10,18 @@ const BOOKS_PER_PAGE = 24;
 let currentBooks = [];
 let currentPage = 1;
 
+// Suchbegriff aus dem Header leer heißt keine Suche aktiv
+let currentSearch = '';
+
+// Jede Anfrage bekommt eine Nummer und nur die Antwort der letzten zählt
+// sonst kann eine langsame alte Antwort die Liste überschreiben
+let lastRequest = 0;
+
+// Überschrift über dem Raster mit .text() weil der Suchbegriff auch < enthalten kann
+function showTitle(text) {
+  jQuery('.catalog-title').text(text);
+}
+
 // Buchkarte bauen mit .text() weil manch Titel & oder < drin haben
 function createBookCard(book) {
   const cover = jQuery('<img>')
@@ -107,14 +119,60 @@ function showLoadError() {
   jQuery('#pagination').empty();
 }
 
+// Alle Bücher holen und nur anzeigen wenn in der Zwischenzeit keine neueere Anfrage gestartet wurde
 function loadBooks() {
+  const request = ++lastRequest;
   jQuery.ajax({
     url: API_URL + '/books',
     method: 'GET',
     dataType: 'json'
   })
-    .done(renderBooks)
-    .fail(showLoadError);
+    .done(function (books) {
+      if (request !== lastRequest) {
+        return;
+      }
+      showTitle('Alle Bücher');
+      renderBooks(books);
+    })
+    .fail(function () {
+      if (request === lastRequest) {
+        showLoadError();
+      }
+    });
+}
+
+// Suche über die API und danach nur die Bücher aus den angehakten Genres behalten
+function searchBooks(selectedGenres) {
+  const request = ++lastRequest;
+  jQuery.ajax({
+    // encodeURIComponent damit & oder Leerzeichen im Suchbegriff die URL nicht kaputt machen
+    url: API_URL + '/books/search?q=' + encodeURIComponent(currentSearch),
+    method: 'GET',
+    dataType: 'json'
+  })
+    .done(function (books) {
+      if (request !== lastRequest) {
+        return;
+      }
+      if (selectedGenres.length > 0) {
+        books = books.filter(function (book) {
+          return selectedGenres.indexOf(book.genre) !== -1;
+        });
+      }
+      showTitle('Suchergebnisse für „' + currentSearch + '“');
+      renderBooks(books);
+    })
+    .fail(function () {
+      if (request === lastRequest) {
+        showLoadError();
+      }
+    });
+}
+
+// Enter im Suchfeld leeres Feld heißt Suche beenden und normale Ansicht
+function startSearch() {
+  currentSearch = jQuery('#search-input').val().trim();
+  applyFilter();
 }
 
 // Checkbox pro Genre id mit Nummer weil Genres Leerzeichen und & haben
@@ -155,11 +213,18 @@ function applyFilter() {
     return jQuery(this).val();
   }).get();
 
+  // Mit Suchbegriff kommen die Bücher aus der Suche und die Genres werden im Browser gefiltert
+  if (currentSearch) {
+    searchBooks(selectedGenres);
+    return;
+  }
+
   if (selectedGenres.length === 0) {
     loadBooks();
     return;
   }
 
+  const request = ++lastRequest;
   let foundBooks = [];
   const requests = selectedGenres.map(function (genre) {
     // encodeURIComponent wegen dem & in "Computer Science & Technology"
@@ -175,22 +240,51 @@ function applyFilter() {
   // when wartet auf alle Anfragen und apply weil when die einzeln will und nicht als Array
   jQuery.when.apply(jQuery, requests)
     .done(function () {
+      if (request !== lastRequest) {
+        return;
+      }
+      showTitle('Gefilterte Bücher');
       renderBooks(foundBooks);
     })
-    .fail(showLoadError);
+    .fail(function () {
+      if (request === lastRequest) {
+        showLoadError();
+      }
+    });
 }
 
 // Haken raus Sortierung zurück auf A-Z und wieder alle Bücher
 function resetFilter() {
   jQuery('#genre-filter input').prop('checked', false);
   jQuery('#sort').val('title-asc');
+  // Suche auch beenden
+  currentSearch = '';
+  jQuery('#search-input').val('');
   loadBooks();
 }
 
 // Läuft erst wenn das HTML fertig geladen ist dann Genres und Bücher holen und die Klicks verbinden
 jQuery(function () {
   loadGenres();
-  loadBooks();
+
+  // Von der Leseliste kommt die Suche als index.html?q=... dann gleich suchen statt alle Bücher
+  const searchFromUrl = new URLSearchParams(window.location.search).get('q');
+  if (searchFromUrl && searchFromUrl.trim()) {
+    jQuery('#search-input').val(searchFromUrl.trim());
+    startSearch();
+    // ?q= aus der Adresse nehmen sonst kommt die Suche nach Zurücksetzen und F5 wieder
+    window.history.replaceState(null, '', 'index.html');
+  } else {
+    loadBooks();
+  }
+
+  // Suche startet mit Enter weil das Feld keinen eigenen Button hat
+  jQuery('#search-input').on('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      startSearch();
+    }
+  });
 
   // Filter anwenden holt die Bücher zu den angehakten Genres
   jQuery('#filter-apply').on('click', applyFilter);
