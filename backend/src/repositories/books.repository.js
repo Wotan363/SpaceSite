@@ -8,7 +8,16 @@ function getAllBooks(db, filters = {}) {
         }
     }
     const where = conditions.length ? ' WHERE ' + conditions.join(' AND ') : '';
-    return db.prepare('SELECT * FROM books' + where + ' ORDER BY id').all(...values);
+    return db.prepare(`
+        SELECT books.*,
+               AVG(reviews.rating) AS avg_rating,
+               COUNT(reviews.rating) AS review_count
+        FROM books
+        LEFT JOIN reviews ON reviews.book_id = books.id
+        ${where}
+        GROUP BY books.id
+        ORDER BY books.id
+    `).all(...values);
 }
 
 function getAllGenres(db) {
@@ -21,7 +30,15 @@ function getAllGenres(db) {
     `).all();
 }
 function getBook(db, id) {
-    return db.prepare('SELECT * FROM books WHERE id = ?').get(id);
+    return db.prepare(`
+        SELECT books.*,
+               AVG(reviews.rating) AS avg_rating,
+               COUNT(reviews.rating) AS review_count
+        FROM books
+        LEFT JOIN reviews ON reviews.book_id = books.id
+        WHERE books.id = ?
+        GROUP BY books.id
+    `).get(id);
 }
 
 function getAllSeries(db) {
@@ -32,13 +49,18 @@ function searchBooks(db, query) {
     // Treat SQL LIKE wildcards as literal characters in user input.
     const pattern = '%' + query.replace(/[\\%_]/g, '\\$&') + '%';
     return db.prepare(`
-        SELECT * FROM books
+        SELECT books.*,
+               AVG(reviews.rating) AS avg_rating,
+               COUNT(reviews.rating) AS review_count
+        FROM books
+        LEFT JOIN reviews ON reviews.book_id = books.id
         WHERE title LIKE ? ESCAPE '\\'
            OR author LIKE ? ESCAPE '\\'
            OR series LIKE ? ESCAPE '\\'
            OR isbn LIKE ? ESCAPE '\\'
            OR genre LIKE ? ESCAPE '\\'
-        ORDER BY id
+        GROUP BY books.id
+        ORDER BY books.id
     `).all(pattern, pattern, pattern, pattern, pattern);
 }
 

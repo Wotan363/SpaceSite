@@ -1,6 +1,9 @@
 function getForUser(db, userId) {
     return db.prepare(`
-        SELECT books.*, user_booklist.is_read
+        SELECT books.*, user_booklist.is_read,
+               (SELECT reviews.rating FROM reviews
+                WHERE reviews.book_id = books.id AND reviews.user_id = user_booklist.user_id
+               ) AS my_rating
         FROM user_booklist
         JOIN books ON books.id = user_booklist.book_id
         WHERE user_booklist.user_id = ?
